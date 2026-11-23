@@ -894,6 +894,9 @@
   (advice-add #'visual-fill-column--adjust-window
               :before #'my/markdown-update-canvas-width))
 
+(setq pixel-scroll-precision-interpolate-mice t)
+(pixel-scroll-precision-mode 1)
+
 (map! :leader
       (:prefix ("n" . "notes")
        :desc "Today's note"          "d" #'my/notes-open-daily
