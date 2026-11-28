@@ -326,7 +326,7 @@
 (defun my/notes-tree--modified-time (path)
   "Return PATH's modification time as a numeric timestamp."
   (float-time
-   (file-attribute-modification-time (file-attributes path 'string))))
+   (file-attribute-modification-time (file-attributes path))))
 
 (defun my/notes-tree--birth-time (path)
   "Return PATH's filesystem birth time as a numeric timestamp."
