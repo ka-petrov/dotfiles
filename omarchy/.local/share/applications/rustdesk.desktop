@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=RustDesk
-Comment=Connect to a remote desktop
-Exec=/home/const/.local/bin/rustdesk
-Icon=rustdesk
-Terminal=false
-Categories=Network;RemoteAccess;
