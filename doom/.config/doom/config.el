@@ -102,6 +102,44 @@
       select-enable-primary nil
       save-interprogram-paste-before-kill t)
 
+(setq confirm-kill-emacs nil
+      confirm-kill-processes nil)
+;; Doom normally remaps `delete-frame' to a command that asks before closing.
+(global-unset-key [remap delete-frame])
+
+(defun my/save-modified-file-buffers ()
+  "Save modified files.  If a save needs user input, abort the close."
+  (let ((inhibit-interaction t))
+    (dolist (buffer (buffer-list))
+      (when (and (buffer-live-p buffer)
+                 (buffer-file-name buffer)
+                 (buffer-modified-p buffer))
+        (with-current-buffer buffer
+          (save-buffer)
+          (when (buffer-modified-p)
+            (user-error "Could not save %s" buffer-file-name)))))))
+
+(defun my/quit-without-prompts-a (original &rest args)
+  "Use file-only saves for ORIGINAL while retaining normal shutdown hooks."
+  (let ((use-dialog-box nil)
+        (use-dialog-box-override nil)
+        (kill-emacs-query-functions nil))
+    (cl-letf (((symbol-function 'save-some-buffers)
+               (lambda (&rest _)
+                 (my/save-modified-file-buffers)
+                 (run-hook-with-args 'save-some-buffers-functions nil t))))
+      (apply original args))))
+
+(advice-add 'save-buffers-kill-emacs :around #'my/quit-without-prompts-a)
+(advice-add 'server-save-buffers-kill-terminal :around #'my/quit-without-prompts-a)
+
+(defun my/save-before-frame-close-a (&optional frame &rest _)
+  "Also save when closing a top-level FRAME without exiting Emacs."
+  (unless (frame-parent frame)
+    (my/save-modified-file-buffers)))
+
+(advice-add 'delete-frame :before #'my/save-before-frame-close-a)
+
 (defun my/reload-fonts-and-note-remaps ()
   "Reload Doom fonts used by frames and dynamic note remaps."
   (doom/reload-font))
