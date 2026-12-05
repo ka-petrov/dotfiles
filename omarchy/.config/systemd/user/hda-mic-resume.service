@@ -1,0 +1,8 @@
+[Unit]
+Description=Check and recover the active Framework built-in audio codec
+PartOf=graphical-session.target
+After=pipewire-pulse.service wireplumber.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/libexec/hda-mic-resume

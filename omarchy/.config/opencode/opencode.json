@@ -1,0 +1,36 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "update": "disable",
+  "mcp": {
+    "servers": {
+      "notion": {
+        "type": "remote",
+        "url": "https://mcp.notion.com/mcp"
+      },
+      "slack": {
+        "type": "remote",
+        "url": "https://mcp.slack.com/mcp",
+        "oauth": {
+          "client_id": "{file:~/.config/opencode/slack-client-id}",
+          "client_secret": "{file:~/.config/opencode/slack-client-secret}",
+          "redirect_uri": "http://localhost:19876/callback",
+          "callback_port": 19876,
+          "scope": "channels:read channels:history",
+          "auth_server_metadata_url": "https://mcp.slack.com/.well-known/oauth-authorization-server"
+        }
+      },
+      "langfuse": {
+        "type": "remote",
+        "url": "https://lf.personalalpha.ai/api/public/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "{file:/home/const/.config/opencode/langfuse-mcp-authorization}"
+        }
+      },
+      "figma": {
+        "type": "remote",
+        "url": "https://mcp.figma.com/mcp"
+      }
+    }
+  }
+}

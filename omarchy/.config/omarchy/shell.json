@@ -1,0 +1,133 @@
+{
+  "bar": {
+    "background": "glassy",
+    "layout": {
+      "center": [
+        {
+          "format": "ddd d MMM HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "cities": [
+            {
+              "name": "Toronto",
+              "zone": "America/Toronto"
+            },
+            {
+              "name": "London",
+              "zone": "Europe/London"
+            },
+            {
+              "name": "Los Angeles",
+              "zone": "America/Los_Angeles"
+            },
+            {
+              "lat": 55.75204,
+              "lon": 37.61781,
+              "name": "Moscow",
+              "region": "RU",
+              "zone": "Europe/Moscow"
+            },
+            {
+              "lat": 13.75398,
+              "lon": 100.50144,
+              "name": "Bangkok",
+              "region": "TH",
+              "zone": "Asia/Bangkok"
+            }
+          ],
+          "id": "omarchy.elsewhen",
+          "units": "C"
+        },
+        {
+          "id": "omarchy.weather"
+        },
+        {
+          "id": "omarchy.system-update"
+        }
+      ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
+        }
+      ],
+      "right": [
+        {
+          "id": "omarchy.tray"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.mv7plus"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.monitor"
+        },
+        {
+          "id": "omarchy.power"
+        }
+      ],
+      "tray": [
+        {
+          "id": "superwhisper.panel"
+        }
+      ]
+    },
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "const.idle"
+  ],
+  "disabledPlugins": [
+    "omarchy.idle"
+  ],
+  "dock": {
+    "pinned": [
+      "folio",
+      "chromium",
+      "foot",
+      "omacalc",
+      "omawrite",
+      "X",
+      "YouTube"
+    ],
+    "position": "bottom",
+    "visibility": "off"
+  },
+  "idle": {
+    "displayOff": 300,
+    "lock": 600,
+    "screensaver": 0
+  },
+  "plugins": [
+    {
+      "id": "const.idle"
+    }
+  ],
+  "version": 1
+}

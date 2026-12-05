@@ -1,0 +1,50 @@
+#!/usr/bin/bash
+set -uo pipefail
+
+card=alsa_card.pci-0000_00_1f.3
+codec=/proc/asound/PCH/codec#0
+power=/sys/bus/pci/devices/0000:00:1f.3/power/runtime_status
+
+profile() {
+  pactl -f json list cards | jq -er --arg card "$card" '.[] | select(.name == $card) | .active_profile'
+}
+
+recover() (
+  [[ -r $codec && -r $power ]] || return 0
+  # Reading the codec dump wakes the hardware. Leave idle audio asleep.
+  [[ $(<"$power") == active ]] || return 0
+  local -a codec_states=( /sys/bus/pci/devices/0000:00:1f.3/hdaudioC*D0/power/runtime_status )
+  [[ ${#codec_states[@]} == 1 && -r ${codec_states[0]} ]] || return 0
+  [[ $(<"${codec_states[0]}") == active ]] || return 0
+  local state saved
+  state=$(cat "$codec") || return 1
+  [[ $state == *'Codec: Realtek ALC285'* && $state == *'Invalid AFG subtree'* ]] || return 0
+  saved=$(profile) || return 1
+  [[ $saved != off ]] || return 0
+
+  echo "Realtek codec unresponsive; cycling the built-in audio card."
+  restore() {
+    local current
+    current=$(profile) || return 1
+    if [[ $current == off ]]; then
+      pactl set-card-profile "$card" "$saved"
+    fi
+  }
+  trap restore EXIT
+  trap 'exit 1' TERM INT HUP
+  pactl set-card-profile "$card" off || return 1
+  for ((i=0; i<25; i++)); do
+    [[ $(<"$power") == suspended ]] && break
+    sleep 1
+  done
+  restore || return 1
+  trap - EXIT
+  state=$(cat "$codec") || return 1
+  if [[ $state != *'Node 0x'* || $state == *'Invalid AFG subtree'* ]]; then
+    echo "Codec still unresponsive after restoring the audio profile." >&2
+    return 1
+  fi
+  echo "Realtek codec responding again."
+)
+
+recover
