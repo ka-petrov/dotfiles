@@ -54,7 +54,7 @@ o.rebind("SUPER + SHIFT + W", "Work Layout", [[msg=$(hyprctl eval 'dofile(os.get
 -- App launch
 o.bind("SUPER + B", "New Brave window", { launch = "brave --new-window" })
 o.rebind("SUPER + SHIFT + B", "New Chromium window", { launch = "chromium --new-window" })
-o.bind("SUPER + E", "New Emacs instance", { launch = "emacs" })
+o.bind("SUPER + E", "New Emacs window", { launch = "emacsclient --create-frame --no-wait --alternate-editor=" })
 
 o.rebind("SUPER + M", "Focus or open Thunderbird", { launch = "thunderbird", focus = "^(org[.]mozilla[.])?thunderbird$" })
 o.rebind("SUPER + W", "Focus or open Slack", { launch = "slack", focus = "^slack$" })

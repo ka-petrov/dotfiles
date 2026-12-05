@@ -159,8 +159,13 @@
       (file-name-as-directory (expand-file-name my/notes-directory)))
 
 ;; Start in the vault instead of requiring a path argument at launch.
-(setq initial-buffer-choice
-      (lambda () (dired-noselect my/notes-directory)))
+(defun my/notes-set-initial-buffer ()
+  (setq initial-buffer-choice
+        (lambda () (dired-noselect my/notes-directory))))
+
+(my/notes-set-initial-buffer)
+;; Doom's dashboard resets this during UI setup, before clients connect.
+(add-hook 'doom-init-ui-hook #'my/notes-set-initial-buffer 100)
 
 (defun my/notes--require-vault ()
   "Signal a useful error unless the configured vault exists."
@@ -943,6 +948,7 @@
        :desc "Search note contents"  "s" #'my/notes-search
        :desc "Notes tree"            "t" #'my/notes-tree
        :desc "Cycle tree file sort"  "o" #'my/notes-tree-cycle-sort
+       :desc "Toggle note canvas"    "c" #'visual-fill-column-mode
        :desc "Toggle inline images"  "i" #'markdown-toggle-inline-images
        :desc "Refresh inline images" "r" #'my/markdown-refresh-inline-images
        :desc "Toggle markup hiding"  "m" #'markdown-toggle-markup-hiding)
